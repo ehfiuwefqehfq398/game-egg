@@ -2,14 +2,25 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>ERROR 404</title>
+<title>隱藏獎勵</title>
 <style>
   body, html {
     margin: 0; padding: 0; width: 100%; height: 100%;
-    background-color: black; overflow: hidden;
+    background-color: #111; color: white; font-family: sans-serif;
+    display: flex; justify-content: center; align-items: center;
+    overflow: hidden;
+  }
+  #bait-box { text-align: center; }
+  button {
+    padding: 18px 36px; font-size: 22px; font-weight: bold;
+    background: #28a745; color: white; border: none; border-radius: 8px;
+    cursor: pointer;
+  }
+  #scare-screen {
+    display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
   }
   img {
-    width: 100vw; height: 100vh; object-fit: cover;
+    width: 100%; height: 100%; object-fit: cover;
     animation: shake 0.08s infinite;
   }
   @keyframes shake {
@@ -22,16 +33,25 @@
 </style>
 </head>
 <body>
-  <img src="1_1vQbovokpOZM7BteO8vt3A.webp">
-  <audio id="scream" src="freesound_community-fuzzy-jumpscare-80560.mp3" autoplay loop></audio>
+  <div id="bait-box">
+    <h2>🎉 恭喜解鎖隱藏彩蛋！</h2>
+    <button onclick="startScare()">點擊領取隱藏獎勵</button>
+  </div>
+
+  <div id="scare-screen">
+    <img src="1_1vQbovokpOZM7BteO8vt3A.webp">
+  </div>
+
+  <audio id="scream" src="freesound_community-fuzzy-jumpscare-80560.mp3" preload="auto" loop></audio>
+
   <script>
-    window.onload = () => {
+    function startScare() {
+      document.getElementById('bait-box').style.display = 'none';
+      document.getElementById('scare-screen').style.display = 'block';
       const audio = document.getElementById('scream');
       audio.volume = 1.0;
-      audio.play().catch(() => {
-        document.body.onclick = () => audio.play();
-      });
-    };
+      audio.play();
+    }
   </script>
 </body>
 </html>
